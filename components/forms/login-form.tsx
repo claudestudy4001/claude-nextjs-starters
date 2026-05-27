@@ -34,7 +34,8 @@ export function LoginForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-6">
+        {/* 이메일 필드 */}
         <FormField
           control={form.control}
           name="email"
@@ -49,6 +50,7 @@ export function LoginForm() {
           )}
         />
 
+        {/* 비밀번호 필드 */}
         <FormField
           control={form.control}
           name="password"
@@ -58,7 +60,7 @@ export function LoginForm() {
                 <FormLabel>비밀번호</FormLabel>
                 <Link
                   href="/forgot-password"
-                  className="text-xs text-muted-foreground hover:text-foreground"
+                  className="text-xs text-muted-foreground underline-offset-4 hover:underline"
                 >
                   비밀번호 찾기
                 </Link>
@@ -71,20 +73,14 @@ export function LoginForm() {
           )}
         />
 
+        {/* 로그인 버튼 */}
         <Button
           type="submit"
           className="w-full"
           disabled={form.formState.isSubmitting}
         >
-          {form.formState.isSubmitting ? "로그인 중..." : "로그인"}
+          {form.formState.isSubmitting ? "로그인 중..." : "로그인하기"}
         </Button>
-
-        <p className="text-center text-sm text-muted-foreground">
-          계정이 없으신가요?{" "}
-          <Link href="/register" className="font-medium text-foreground hover:underline">
-            회원가입
-          </Link>
-        </p>
       </form>
     </Form>
   )
